@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Sanctuary Cleaning Session</title>
+<meta name="description" content="A year-end gathering for clearing out what's taking up your attention and energy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amarante&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;700&family=Crushed&display=swap" rel="stylesheet">
+<style>
+  /* Listen to the Pull palette, turned toward fall: dark olive room, candlelight accents */
+  :root {
+    --cream: #FAF4EB;
+    --amber: #FFAE3F;
+    --coral: #FF7656;
+    --olive: #465813;
+    --room: #55603A;
+    --room-2: #616D42;
+    --hearth: #8C6248;
+    --muted: #F5EFE4;
+    --coral-soft: #FFC2AE;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--room);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--muted);
+    font-family: 'Public Sans', Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  p { margin: 0 0 18px; }
+
+  strong, .caps { color: var(--cream); }
+
+  a { color: var(--amber); }
+
+  .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---------- Top bar ---------- */
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(85, 96, 58, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(250, 244, 235, 0.08);
+  }
+
+  .topbar .wrap {
+    max-width: 1040px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .home-link {
+    font-family: 'Crushed', 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--coral-soft);
+    text-decoration: none;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--room);
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(255, 118, 86, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    background: var(--amber);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(255, 174, 63, 0.35);
+  }
+
+  .btn-small { padding: 9px 18px; font-size: 15px; box-shadow: none; }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 88px;
+    text-align: center;
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+
+  .glow-a {
+    width: 460px; height: 460px;
+    background: var(--amber);
+    opacity: 0.3;
+    top: -180px; left: 50%;
+    transform: translateX(-70%);
+    animation: flicker 7s ease-in-out infinite alternate;
+  }
+
+  .glow-b {
+    width: 340px; height: 340px;
+    background: var(--coral);
+    opacity: 0.16;
+    bottom: -160px; right: -100px;
+  }
+
+  @keyframes flicker {
+    0%   { opacity: 0.26; }
+    40%  { opacity: 0.36; }
+    100% { opacity: 0.3; }
+  }
+
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .kicker {
+    font-family: 'Crushed', 'Fraunces', serif;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    color: var(--amber);
+    margin: 0 0 12px;
+  }
+
+  h1 {
+    font-family: 'Amarante', 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--cream);
+    margin: 0 0 18px;
+  }
+
+  h1 em {
+    display: block;
+    font-style: normal;
+    color: var(--coral-soft);
+  }
+
+  /* Little stars twinkling around "Cleaning" */
+  .sparkle-word { position: relative; display: inline-block; }
+
+  .star {
+    position: absolute;
+    fill: var(--amber);
+    pointer-events: none;
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+
+  .star-1 { width: 0.42em; top: -0.32em; left: -0.38em; }
+  .star-2 { width: 0.26em; top: -0.12em; right: -0.3em; fill: var(--cream); animation-delay: 1.1s; animation-duration: 2.6s; }
+  .star-3 { width: 0.2em; bottom: -0.08em; right: 0.9em; animation-delay: 2s; animation-duration: 3.8s; }
+
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
+    50%      { transform: scale(1.1) rotate(25deg) translateY(-3px); opacity: 1; }
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .sessions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 30px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sessions li {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 174, 63, 0.45);
+    border-radius: 999px;
+    color: var(--cream);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .hero-note {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: rgba(217, 210, 195, 0.75);
+  }
+
+  /* ---------- Sections ---------- */
+
+  .band {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 0;
+  }
+
+  .band > .wrap { position: relative; z-index: 1; }
+
+  .band-hearth {
+    background: linear-gradient(170deg, var(--hearth) 0%, #855C44 60%, #7A6146 100%);
+  }
+
+  .band-deep { background: var(--room-2); }
+
+  /* A warm, light band to let the page breathe */
+  .band-light {
+    background: linear-gradient(170deg, #FFEBD2 0%, #FBE1CB 60%, #F6E4D0 100%);
+    color: var(--olive);
+  }
+
+  .band-light .caps,
+  .band-light strong,
+  .band-light .lede,
+  .band-light .pull-quote,
+  .band-light .aside,
+  .band-light .clutter p { color: var(--olive); }
+
+  .band-light h2 { color: #E0603F; }
+
+  .deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    height: auto;
+  }
+
+  h2 {
+    font-family: 'Amarante', 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    color: var(--coral-soft);
+    margin: 0 0 24px;
+  }
+
+  .lede {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--cream);
+  }
+
+  .pull-quote {
+    width: fit-content;
+    font-family: 'Amarante', 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--cream);
+    margin: 36px 0;
+    padding-bottom: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12 C60 3 110 19 160 10 S252 5 296 11' fill='none' stroke='%23FFAE3F' stroke-width='5' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") bottom / 100% 14px no-repeat;
+  }
+
+  .aside {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--cream);
+  }
+
+  /* The lists of "stuff": a quieter run with a soft rule */
+  .clutter {
+    margin: 28px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid rgba(255, 118, 86, 0.55);
+  }
+
+  .clutter p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  .clutter p:last-child { margin-bottom: 0; }
+
+  /* Shawn's own cleaning */
+  .story-photo {
+    float: right;
+    width: 120px;
+    height: 120px;
+    margin: 6px 0 16px 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 6px var(--hearth), 12px 10px 0 6px rgba(255, 174, 63, 0.55);
+  }
+
+  /* What the session makes room for: soft sparkle bullets */
+  .softlist {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding: 0;
+  }
+
+  .softlist li {
+    position: relative;
+    padding: 0 0 0 32px;
+    margin: 0 0 14px;
+  }
+
+  .softlist li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.42em;
+    width: 15px;
+    height: 15px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFAE3F' d='M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* ---------- Final call ---------- */
+
+  .band-join {
+    padding: 80px 0 96px;
+    text-align: center;
+  }
+
+  .join-card {
+    position: relative;
+    background: var(--cream);
+    color: var(--olive);
+    border-radius: 28px 18px 32px 22px;
+    padding: 40px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .join-card h2 {
+    color: var(--olive);
+    margin-bottom: 8px;
+  }
+
+  .join-card .details {
+    margin: 0 0 22px;
+    font-size: 16px;
+  }
+
+  .join-card .sessions li {
+    border-color: rgba(70, 88, 19, 0.35);
+    color: var(--olive);
+    font-weight: 700;
+  }
+
+  .price {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--coral);
+    margin: 4px 0 24px;
+  }
+
+  .how {
+    max-width: 420px;
+    margin: 22px auto 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  footer {
+    padding: 28px 20px 36px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(217, 210, 195, 0.6);
+  }
+
+  footer a { color: inherit; }
+
+  /* ---------- Reveal ---------- */
+
+  .motion .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .motion .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .glow, .star { animation: none; }
+  }
+
+  @media (max-width: 480px) {
+    .home-link { font-size: 19px; }
+    .story-photo { width: 96px; height: 96px; }
+  }
+
+  @media (min-width: 900px) {
+    h1 { font-size: 66px; }
+    .hero { padding: 112px 0 128px; }
+    .hero-sub { font-size: 24px; }
+    h2 { font-size: 42px; margin-bottom: 30px; }
+    .band { padding: 96px 0; }
+    .pull-quote { font-size: 42px; margin: 44px 0 44px 64px; }
+    .join-card { padding: 56px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="12" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 1.2" result="mottle"/>
+      <feComposite in="edge" in2="mottle" operator="in"/>
+    </filter>
+    <radialGradient id="wc-coral" cx="35%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFB49C"/><stop offset=".55" stop-color="#FF7656"/><stop offset="1" stop-color="#F0603F"/>
+    </radialGradient>
+    <radialGradient id="wc-amber" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFD9A0"/><stop offset=".6" stop-color="#FFAE3F"/><stop offset="1" stop-color="#F59A22"/>
+    </radialGradient>
+    <radialGradient id="wc-olive" cx="40%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#9AA265"/><stop offset="1" stop-color="#6B7536"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="home-link" href="../">Listen to the Pull</a>
+    <a class="btn btn-small" href="https://buy.stripe.com/6oUdR9dCNbSRfw92kn5Rm05">Save my spot &middot; $33</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker reveal">A year-end gathering</p>
+    <h1 class="reveal">A Sanctuary <em><span class="sparkle-word">Cleaning<svg class="star star-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></svg><svg class="star star-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></svg><svg class="star star-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></svg></span> Session</em></h1>
+    <p class="hero-sub reveal">For clearing out what's taking up your attention and energy.</p>
+    <ul class="sessions reveal" aria-label="Session options">
+      <li>Wed, Dec 9 &middot; 1pm Pacific</li>
+      <li>Thu, Dec 10 &middot; 11am Pacific</li>
+    </ul>
+    <div class="reveal">
+      <a class="btn" href="https://buy.stripe.com/6oUdR9dCNbSRfw92kn5Rm05">Save my spot &middot; $33 &rarr;</a>
+      <p class="hero-note">Online. You'll pick your session right after checkout.</p>
+    </div>
+  </div>
+</header>
+
+<div class="band band-hearth">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true" style="width:150px; top:40px; right:-50px; opacity:.55">
+    <circle cx="200" cy="200" r="150" fill="url(#wc-amber)" filter="url(#watercolor)"/>
+  </svg>
+  <div class="wrap">
+    <section class="reveal">
+      <p class="lede">You know that feeling when you've finally cleaned up a room, gotten rid of a bunch of stuff, put things where they belong, and can actually <span class="caps">BREATHE</span> when you walk in?</p>
+      <p>Sure the room looks better, but there's more to it. Something shifted. Your attention isn't being pulled in seventeen different directions. You're not mentally adding things to your to-do list every time you look around. You can just <span class="caps">BE</span> there.</p>
+      <p class="pull-quote">That's the feeling of a Sanctuary.</p>
+      <p>Of course, the stuff taking up space isn't always stuff you can put in a donation box. Some of it lives in your head. Some of it lives in your calendar. Some of it is that thing you keep thinking about even though you really wish you'd stop.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-light">
+  <div class="wrap">
+    <section class="reveal">
+      <h2>What's taking up space in your head?</h2>
+      <div class="clutter">
+        <p>The conversation you keep replaying. The relationship that's been over for months (ahem, years) but still gets regular airtime in your head. The commitment you made that was a good idea at the time but now feels like a weight. The project you keep thinking you should be working on. The thing you haven't dealt with. The thing you can't quite let go of.</p>
+        <p>You know. The stuff.</p>
+      </div>
+      <p>Some of it is obvious. Some of it is so familiar you've stopped noticing how much attention it gets.</p>
+      <p class="pull-quote">Energy flows where attention goes.</p>
+      <p>Our thoughts inform our emotions. Our emotions influence where we direct our energy. And before we know it, we're dedicating a surprising amount of our day to mental clutter. Junk thoughts.</p>
+      <p>Think about the kitchen counter you keep meaning to clear, the appointment you need to make, the email you haven't answered, the thing you promised yourself you'd get around to. How many times do those things pop into your head in a day?</p>
+      <p>And how much attention do they get compared to the things you'd actually love to be doing? Learning GarageBand, perhaps. Taking a bike ride. Making something. Playing.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-deep">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true" style="width:180px; bottom:30px; left:-80px; opacity:.4">
+    <circle cx="200" cy="200" r="150" fill="url(#wc-olive)" filter="url(#watercolor)"/>
+  </svg>
+  <div class="wrap">
+    <section class="reveal">
+      <h2>Time to deep clean all the levels.</h2>
+      <img class="story-photo" src="../images/shawn-in-nature.jpg" alt="Shawn">
+      <p>I'm doing my own Sanctuary cleaning right now.</p>
+      <p>I've been in my condo for just over five years. It was comfortable. Good enough. But lately I've been pulled to give it extra love.</p>
+      <p>Bedroom curtains went up. Living room got a refresh. The bookcase got purged and reorganized. Hand weights moved out of the living room. Cables that had been scattered across three different places finally got sorted.</p>
+      <p>And when I walked into the living room this morning, it felt soooo good!</p>
+      <p>There was less competing for my attention. Less visual noise. Less stuff quietly reminding me of things I needed to do.</p>
+      <p class="aside">There's still a cabinet that needs to go. (It's on my list. Progress, people.)</p>
+      <p>But the bigger thing I'm noticing is how much I want to be intentional about what occupies my space and my energy.</p>
+      <p>Because I've got things I want to do with my life. Guitar to play. Bike rides to explore. A graphic novel to get back to. Collaborations to play in. Courses to create. Family and friends to spend time with. Cats to entertain.</p>
+      <p>I don't want to spend my days tending to things that do not support me.</p>
+      <p class="aside">I suspect you might relate? =)</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-light">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true" style="width:140px; top:56px; right:-40px; opacity:.5">
+    <circle cx="200" cy="200" r="150" fill="url(#wc-coral)" filter="url(#watercolor)"/>
+  </svg>
+  <div class="wrap">
+    <section class="reveal">
+      <h2>What are you carrying into the new year?</h2>
+      <p>As we approach the end of the year, there's a natural opportunity to take stock.</p>
+      <p>Not just of the physical stuff, but of what we're carrying around internally.</p>
+      <p>Old stories. Expectations. Commitments. Habits. Ways of thinking. Emotional loose ends. Things that once served a purpose but have become a little like that cabinet in my living room: still there, still occupying space, and increasingly obvious that something needs to change.</p>
+      <p class="pull-quote">Self-compassion is key.</p>
+      <p>There are reasons we hold on. Sometimes something has protected us, helped us navigate a difficult time, or given us a sense of stability. Sometimes we've simply gotten used to it.</p>
+      <p>We can acknowledge that. Appreciate what it gave us. And still decide we're ready for something different.</p>
+      <div class="clutter">
+        <p>You don't have to keep giving something your attention just because you've given it attention for a long time.</p>
+        <p>You don't have to keep carrying something just because it came with you this far.</p>
+        <p>And you don't have to turn letting go into another big self-improvement project.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="band band-hearth">
+  <div class="wrap">
+    <section class="reveal">
+      <h2>Let's do a little Sanctuary cleaning together.</h2>
+      <p class="lede">Think of this as a year-end reset for your attention and energy.</p>
+      <p>A chance to step out of the usual current of daily life and take a look at what's been occupying your headspace. What's still getting your attention? What's become background noise? What are you carrying that you're ready to put down?</p>
+      <p>We'll spend some time exploring what's been taking up space, reconnecting with what matters to you now, and consciously closing a chapter or two.</p>
+      <p>There'll be room for reflection, conversation, and a little ritual to mark the occasion. Not a big dramatic life overhaul. Just an opportunity to clear out some of the mental and emotional clutter that's been hanging around and be a little more deliberate about where your energy goes next.</p>
+      <p><strong>A chance to:</strong></p>
+      <ul class="softlist">
+        <li>Take stock of what's been occupying your attention and energy.</li>
+        <li>Get curious about the things you keep carrying around&mdash;and why.</li>
+        <li>Recognize what has served its purpose and what you're ready to put down.</li>
+        <li>Consciously close a chapter or two.</li>
+        <li>Step into the new year with a little more clarity and choice about where your energy goes.</li>
+      </ul>
+      <p class="aside">A good way to wrap up the year, don't you think?</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-light">
+  <div class="wrap">
+    <section class="reveal">
+      <h2>Your Sanctuary is a felt experience.</h2>
+      <p>It's that sense of being able to breathe. Of not having your attention constantly hijacked. Of feeling more at ease in your own life.</p>
+      <p>It's about noticing what's there, deciding what still belongs, and becoming more intentional about where you put your attention and energy.</p>
+      <p>It's about remembering how Good your sanctuary feels, because it is You.</p>
+      <p class="pull-quote">Let's sweep out a few things before we head into 2027.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-join" id="join">
+  <div class="glow glow-b" aria-hidden="true" style="right:auto; left:-120px; bottom:-120px"></div>
+  <div class="wrap">
+    <div class="join-card reveal">
+      <h2>Come join me.</h2>
+      <!-- TODO: add session duration once it's set -->
+      <p class="details">Online &middot; Choose one session:</p>
+      <ul class="sessions">
+        <li>Wed, Dec 9 &middot; 1pm Pacific</li>
+        <li>Thu, Dec 10 &middot; 11am Pacific</li>
+      </ul>
+      <p class="price">$33</p>
+      <a class="btn" href="https://buy.stripe.com/6oUdR9dCNbSRfw92kn5Rm05">Save my spot &rarr;</a>
+      <p class="how">After you pay, you'll be taken to a short form where you'll choose which session you'll attend.</p>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 <a href="../">Listen to the Pull</a></footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.reveal');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
