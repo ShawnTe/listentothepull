@@ -313,6 +313,31 @@
 
   .clutter p:last-child { margin-bottom: 0; }
 
+  /* A plain list of the "stuff", with mild bullets */
+  .stufflist {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+  }
+
+  .stufflist li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 8px;
+  }
+
+  .stufflist li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    opacity: 0.6;
+  }
+
   /* Shawn's own cleaning */
   .story-photo {
     float: right;
@@ -322,6 +347,54 @@
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0 0 0 6px var(--hearth), 12px 10px 0 6px rgba(255, 174, 63, 0.55);
+  }
+
+  /* Who it's for: a small callout closing Shawn's story */
+  .for-whom {
+    clear: both;
+    margin: 36px 0 0;
+    padding: 22px 24px 6px;
+    border-radius: 22px 14px 26px 18px;
+    background: rgba(250, 244, 235, 0.1);
+  }
+
+  .for-whom .kicker {
+    font-size: 34px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  @media (min-width: 900px) {
+    .for-whom .kicker { font-size: 42px; }
+  }
+
+  /* Have we met? */
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .about-photo {
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 55% 25%;
+    box-shadow: 0 0 0 6px var(--hearth), 14px 12px 0 6px rgba(255, 174, 63, 0.6);
+  }
+
+  .about h2 { margin-bottom: 14px; }
+
+  .about-more { font-weight: 700; text-decoration: none; }
+
+  .about-more:hover { text-decoration: underline; }
+
+  @media (min-width: 700px) {
+    .about { flex-direction: row; gap: 44px; }
+    .about-photo { width: 190px; height: 190px; margin-top: 8px; }
   }
 
   /* What the session makes room for: soft sparkle bullets */
@@ -489,9 +562,9 @@
   </svg>
   <div class="wrap">
     <section class="reveal">
-      <p class="lede">You know that feeling when you've finally cleaned up a room, gotten rid of a bunch of stuff, put things where they belong, and can actually <span class="caps">BREATHE</span> when you walk in?</p>
+      <p class="lede">You know that feeling when you've finally cleaned up a room, gotten rid of a bunch of stuff, put things where they belong, and then the next morning you walk in and go "OMG this is a whole new space!"?</p>
       <p>Sure the room looks better, but there's more to it. Something shifted. Your attention isn't being pulled in seventeen different directions. You're not mentally adding things to your to-do list every time you look around. You can just <span class="caps">BE</span> there.</p>
-      <p class="pull-quote">That's the feeling of a Sanctuary.</p>
+      <p class="pull-quote">Think: Sanctuary</p>
       <p>Of course, the stuff taking up space isn't always stuff you can put in a donation box. Some of it lives in your head. Some of it lives in your calendar. Some of it is that thing you keep thinking about even though you really wish you'd stop.</p>
     </section>
   </div>
@@ -501,10 +574,15 @@
   <div class="wrap">
     <section class="reveal">
       <h2>What's taking up space in your head?</h2>
-      <div class="clutter">
-        <p>The conversation you keep replaying. The relationship that's been over for months (ahem, years) but still gets regular airtime in your head. The commitment you made that was a good idea at the time but now feels like a weight. The project you keep thinking you should be working on. The thing you haven't dealt with. The thing you can't quite let go of.</p>
-        <p>You know. The stuff.</p>
-      </div>
+      <ul class="stufflist">
+        <li>The conversation you keep replaying.</li>
+        <li>The relationship that's been over for months (ahem, years) but still gets regular airtime in your head.</li>
+        <li>The commitment you made that was a good idea at the time but now feels like a weight.</li>
+        <li>The project you keep thinking you should be working on.</li>
+        <li>The thing you haven't dealt with.</li>
+        <li>The thing you can't quite let go of.</li>
+      </ul>
+      <p>You know. The stuff.</p>
       <p>Some of it is obvious. Some of it is so familiar you've stopped noticing how much attention it gets.</p>
       <p class="pull-quote">Energy flows where attention goes.</p>
       <p>Our thoughts inform our emotions. Our emotions influence where we direct our energy. And before we know it, we're dedicating a surprising amount of our day to mental clutter. Junk thoughts.</p>
@@ -524,6 +602,7 @@
       <img class="story-photo" src="../images/shawn-in-nature.jpg" alt="Shawn">
       <p>I'm doing my own Sanctuary cleaning right now.</p>
       <p>I've been in my condo for just over five years. It was comfortable. Good enough. But lately I've been pulled to give it extra love.</p>
+      <p>Here's the thing about the Pull. It's the spark, the curiosity, the sense that something wants your attention before you can explain why.</p>
       <p>Bedroom curtains went up. Living room got a refresh. The bookcase got purged and reorganized. Hand weights moved out of the living room. Cables that had been scattered across three different places finally got sorted.</p>
       <p>And when I walked into the living room this morning, it felt soooo good!</p>
       <p>There was less competing for my attention. Less visual noise. Less stuff quietly reminding me of things I needed to do.</p>
@@ -532,6 +611,10 @@
       <p>Because I've got things I want to do with my life. Guitar to play. Bike rides to explore. A graphic novel to get back to. Collaborations to play in. Courses to create. Family and friends to spend time with. Cats to entertain.</p>
       <p>I don't want to spend my days tending to things that do not support me.</p>
       <p class="aside">I suspect you might relate? =)</p>
+      <div class="for-whom">
+        <p class="kicker">Who it's for</p>
+        <p>Creatives, easily distracted people, and anyone who wants a meaningful life with time for the people they love. If your &ldquo;someday&rdquo; list is getting crowded, hi, you're in the right place.</p>
+      </div>
     </section>
   </div>
 </div>
@@ -544,7 +627,7 @@
     <section class="reveal">
       <h2>What are you carrying into the new year?</h2>
       <p>As we approach the end of the year, there's a natural opportunity to take stock.</p>
-      <p>Not just of the physical stuff, but of what we're carrying around internally.</p>
+      <p>Sure, this might include the physical stuff, and it definitely includes what we're carrying around internally.</p>
       <p>Old stories. Expectations. Commitments. Habits. Ways of thinking. Emotional loose ends. Things that once served a purpose but have become a little like that cabinet in my living room: still there, still occupying space, and increasingly obvious that something needs to change.</p>
       <p class="pull-quote">Self-compassion is key.</p>
       <p>There are reasons we hold on. Sometimes something has protected us, helped us navigate a difficult time, or given us a sense of stability. Sometimes we've simply gotten used to it.</p>
@@ -565,11 +648,11 @@
       <p class="lede">Think of this as a year-end reset for your attention and energy.</p>
       <p>A chance to step out of the usual current of daily life and take a look at what's been occupying your headspace. What's still getting your attention? What's become background noise? What are you carrying that you're ready to put down?</p>
       <p>We'll spend some time exploring what's been taking up space, reconnecting with what matters to you now, and consciously closing a chapter or two.</p>
-      <p>There'll be room for reflection, conversation, and a little ritual to mark the occasion. Not a big dramatic life overhaul. Just an opportunity to clear out some of the mental and emotional clutter that's been hanging around and be a little more deliberate about where your energy goes next.</p>
+      <p>There'll be room for reflection, conversation, and a little ritual to mark the occasion. We're not talking about a big dramatic life overhaul. Just an opportunity to clear out some of the mental and emotional clutter that's been hanging around and be a little more deliberate about where your energy goes next.</p>
       <p><strong>A chance to:</strong></p>
       <ul class="softlist">
         <li>Take stock of what's been occupying your attention and energy.</li>
-        <li>Get curious about the things you keep carrying around&mdash;and why.</li>
+        <li>Get curious about the things you keep carrying around--and why.</li>
         <li>Recognize what has served its purpose and what you're ready to put down.</li>
         <li>Consciously close a chapter or two.</li>
         <li>Step into the new year with a little more clarity and choice about where your energy goes.</li>
@@ -587,6 +670,21 @@
       <p>It's about noticing what's there, deciding what still belongs, and becoming more intentional about where you put your attention and energy.</p>
       <p>It's about remembering how Good your sanctuary feels, because it is You.</p>
       <p class="pull-quote">Let's sweep out a few things before we head into 2027.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band band-hearth">
+  <div class="wrap">
+    <section class="about reveal">
+      <img class="about-photo" src="../images/st-at-table.jpg" alt="Shawn smiling at a picnic table">
+      <div>
+        <h2>Have we met?</h2>
+        <p class="lede">Hi, I'm Shawn.</p>
+        <p>I've spent thirty years following the Pull, usually before I could explain it. A restless afternoon on the couch turned into a bicycle tour through Italy. At 41, I became a digital nomad with no plan past the first stop in Mexico. At 45, coding felt like rainbows and light (go figure!), so I became a software engineer.</p>
+        <p>None of that was on a 'five-year plan'.</p>
+        <p>I share this because I believe there's a lot to be gained by paying attention to what keeps calling for your attention—and getting curious about what might happen when you give yourself permission to follow it.</p>
+      </div>
     </section>
   </div>
 </div>
